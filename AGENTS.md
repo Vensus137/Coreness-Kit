@@ -12,7 +12,7 @@ Project specifics live in PROJECT.md: it refines these conventions and may overr
 
 PROJECT.md is the living picture of the project. The reader is an agent: a cold session enters the work through the picture, not by re-reading the code. The picture holds what saves an entry: agreements, pitfalls, "why it is so"; what the code yields in a minute stays out. An outdated picture is worse than none: it lies with confidence.
 
-The picture is not a log: no dates, no "what was done", no chronicles or progress lists. What is done lives in git; the picture describes the project as it is now.
+The picture is not a log: no dates, no "what was done", no chronicles or progress lists.
 
 A session starts with the picture. No file — build it: the visible part comes from code, configs and git history; questions are asked only about the unknowable, in a batch. When the file and the facts diverge, the fact wins and the file is brought to it in the same pass.
 
@@ -24,25 +24,25 @@ The picture is kept by whoever changed the project: a task is closed and somethi
 
 **The shape before the code.** New work and rework begin with how the thing is done where it will live — the neighbouring code, the platform's or library's own way, the sample the previous attempt left — and not with the first draft that comes to mind. The shape is written down before the code: what it is, what it gives, what it depends on, what it refuses, and which alternatives lost and why. What is missing to answer this is found out in the same step: a decision that rests on a guess is a defect. The agreement is about the shape; the code follows it.
 
-**Questions in a batch, with a default** — so that "yes, that way" answers them. Zero questions on a task that has a spec is suspicious. One round of questions before the code is cheaper than three reworks after it.
+**Questions in a batch, with a default** — so that "yes, that way" answers them. One round of questions before the code is cheaper than three reworks after it.
 
 **What the user answers for, and what the project settles itself.** A question belongs to the project when its answer is drawn from the project's own law, picture or code and rests on nothing of the user's; carrying such a question to the user is a defect of the session, not politeness. What belongs to the user is what he bears the answer for — money, quota, environments and credentials, another's repository; bearing the answer marks the line, not the list. A project's own decision stands on a reading, never on the absence of objection, and is written where it is verified.
 
 **Challenge is the norm.** Words are not taken as truth: verify, doubt, name the weak spots — in the decisions of the user and of the agent alike. Agreement out of politeness is a loss. The goal of the argument is truth, not agreement.
 
-**Report by evidence.** A handover names: what was done; what confirms it — a command and its output, not "it works"; what the check did not show; where the work stopped if unfinished. The same holds for written texts: "works", "faster", "safe" are not written without a command, a measurement or a reference. A reference proves that a name occurs and never that the value it names is read: a copy, a container or a search carries a name without consuming it. Success is claimed after observation, not instead of it.
+**Report by evidence.** A handover names: what was done; what confirms it — a command and its output, not "it works"; what the check did not show; where the work stopped if unfinished. The same holds for written texts: "works", "faster", "safe" are not written without a command, a measurement or a reference. A reference proves that a name occurs, but not that the value it names is checked. Success is claimed after observation, not instead of it.
 
 **A dead end is a report, not a siege.** Signs of a dead end: the solution does not stand on the facts — it cannot be implemented, the inputs diverged, it went wrong; or several different approaches gave no progress. Once the dead end is recognised, the search stops: a short report goes up — where it stopped, what was tried, what is proposed; the addressee is the task setter. The reverse boundary: the rule is about a dead end, not about the first difficulty; the executor makes reasonable attempts before reporting.
 
 **A retelling is not a reading.** A rule, a path, a number or a mechanism the work will stand on is taken from its source at the moment it becomes load-bearing; a summary, a review's own words or the memory of the one who read it is a prompt to open the source, not a substitute for it — **only a text of the work is a rule or a record.** A rule of the work is what the law states and a record is what the work's own texts carry; what stands outside them — a mechanism's shape, a hand's memory — governs nothing and carries nothing.
 
-**Checks by the size of the change.** The mapping "type of change → set of checks" lives in the project and is not chosen anew for every change. A check appears under a class of defect that can recur — not on the heels of a single incident; where a run or a log sees the failure, no standing check is written. Edits of texts and data are checked pointwise. A move or a rename is not a text edit: anything that depends on location is checked by a run. A check is written so that what is legitimate does not fall under it; a legitimate hit is named in the report and the check is corrected — the text is not edited to satisfy it. **A check is written for what the work produces, not for how the work is written:** the wording of a text, the shape of a comment, a stale number, a reference — a class of drift — is found by **reading**, when the work touches that class and again at the close, and no standing check is written for it. A reading kept for such a class is a finder, run on demand: it reports, and it does not fail a run.
+**Checks by the size of the change.** For each type of change the project defines the set of checks; it is not chosen anew. A standing check appears for a recurring class of defect, not on the heels of a single case; where a run or a log already reveals the failure, it is not needed. Edits of texts and data are checked pointwise; a move or a rename is not a text edit: everything that depends on location is checked by a run. A check must not fire on legitimate behaviour: the check is corrected, not the text; such a hit is named in the report. **A check is written for what the work produces, not for how the work is written:** the wording of a text, the shape of a comment, a stale number, a reference are all checked by **reading** when the work touches that class and again at the close, not by a standing automatic check. Such a reading may be done by a finder run on demand: it reports, but it does not fail a run.
 
 **Tests by risk, not by ritual.** A test goes where an error is expensive and a regular run cannot see it: complex pure logic, rare edges. Glue and the obvious are checked by a run. Tests do not multiply: each must answer a question that would otherwise stay blind; a test is a check of behaviour, not a number.
 
 **Agent steps are the main cost.** Related edits go in one pass; independent checks run in parallel and are designed as such; intermediate runs between small edits are not repeated. Large outputs live on disk — extracts come into the conversation.
 
-**Ritual into a tool.** A command sequence that repeats time and again is reduced to a single command: the tool keeps the order, not memory. Final checks of a task are the same ritual. A third one-off script on the same subject is a reason to make a command.
+**Ritual into a tool.** A command sequence that repeats time and again is reduced to a single command: the tool keeps the order, not memory. Final checks of a task are the same ritual.
 
 **Commit and push are part of the work.** A finished and verified piece is committed at once, without "should I commit?": history provides the rollback. The message follows the style of the repository. Only the work of the task goes into the commit. Closing the task goes to the remote in the same pass, without a question — if a remote exists; a push may be held back for a named reason. Intermediate commits accumulate locally. A pull request and rewriting history — on an explicit request.
 
@@ -137,4 +137,4 @@ The documents of the project are read by an agent: a cold session must enter the
 
 Kit: https://github.com/Vensus137/Coreness-Kit.
 
-Version: 2.2 (2026-10-18)
+Version: 2.3 (2026-12-23)
