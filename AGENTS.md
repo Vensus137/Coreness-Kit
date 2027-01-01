@@ -10,7 +10,7 @@ Project specifics live in PROJECT.md: it refines these conventions and may overr
 
 ## Project picture
 
-PROJECT.md is the living picture of the project. The reader is an agent: a cold session enters the work through the picture, not by re-reading the code. The picture holds what saves an entry: agreements, pitfalls, "why it is so"; what the code yields in a minute stays out. A contract of one area — its flags, fields, routes, error codes, exact copy, state machine — belongs to that area's owner (its package README or the code header beside it); the picture keeps the invariant, the boundary and the decision, and names the owner in its map. The picture fits one sitting: the project names its ceiling in the picture, and a change that would pass it moves contracts to their owners instead of growing the picture. An outdated picture is worse than none: it lies with confidence.
+PROJECT.md is the living picture of the project. The reader is an agent: a cold session enters the work through the picture, not by re-reading the code. The picture holds what saves an entry: agreements, pitfalls, "why it is so"; what the code yields in a minute stays out. A contract of one area — its flags, fields, routes, error codes, exact copy, state machine — belongs to that area's owner; the picture keeps the invariant, the boundary and the decision, and names the owner in its map. An outdated picture is worse than none: it lies with confidence.
 
 The picture is not a log: no dates, no "what was done", no chronicles or progress lists.
 
@@ -38,7 +38,7 @@ The picture is kept by whoever changed the project: a task is closed and somethi
 
 **Checks by the size of the change.** For each type of change the project defines the set of checks; it is not chosen anew. A standing check appears for a recurring class of defect, not on the heels of a single case; where a run or a log already reveals the failure, it is not needed. Edits of texts and data are checked pointwise; a move or a rename is not a text edit: everything that depends on location is checked by a run. A check must not fire on legitimate behaviour: the check is corrected, not the text; such a hit is named in the report. **A check is written for what the work produces, not for how the work is written:** the wording of a text, the shape of a comment, a stale number, a reference are all checked by **reading** when the work touches that class and again at the close, not by a standing automatic check. Such a reading may be done by a finder run on demand: it reports, but it does not fail a run.
 
-**Tests by risk, not by ritual.** A test goes where an error is expensive and a regular run cannot see it: complex pure logic, rare edges. Glue and the obvious are checked by a run. Tests do not multiply: each must answer a question that would otherwise stay blind; a test is a check of behaviour, not a number. No test is added by default: a new test or check is admitted when it names the risk and its price, a blindness the ordinary run cannot see, red evidence (or why red is impossible) and its support cost; the project names the budget it must fit. The price is written in the spec's executor part; where it changes what the user waits for or what they risk, it is named in "Risks" before approval — not reported after the work.
+**Tests by risk, not by ritual.** A test goes where an error is expensive and a regular run cannot see it: complex pure logic, rare edges. Glue and the obvious are checked by a run. Tests do not multiply: each must answer a question that would otherwise stay blind; a test is a check of behaviour, not a number.
 
 **Agent steps are the main cost.** Related edits go in one pass; independent checks run in parallel and are designed as such; intermediate runs between small edits are not repeated. Large outputs live on disk — extracts come into the conversation.
 
@@ -56,9 +56,9 @@ A spec is the contract of one task: SPEC.md in the root, living exactly for the 
 
 A spec matches the size of the task: a large one (a rework or new logic, several modules, new entities, data, integrations, a change of someone else's behaviour) — with a spec; a local edit and an unambiguous trifle — without: an agreed paragraph suffices. Doubt about the size goes to the questions.
 
-Implementation only by an approved spec; the status in the header moves together with the fact. It is committed together with the task; after acceptance only the durable part moves — the invariants, boundaries and decisions a later session cannot derive in a minute, into the picture or the owner they belong to; requirements, acceptance criteria, verification and test lists stay behind in the code and checks the task produced and move into no document. The file is deleted in the commit that carries the move, which closes the task; for an abandoned task the file is deleted at once.
+Implementation only by an approved spec; the status in the header moves together with the fact. It is committed together with the task; after acceptance only the durable part moves — the invariants, boundaries and decisions a later session cannot derive in a minute, into the picture or the owner they belong to; requirements, acceptance criteria and the rest stay in the code and checks the task produced and move into no document. The file is deleted in the commit that carries the move, which closes the task; for an abandoned task the file is deleted at once.
 
-The user part is the only one that goes into the chat. "What changes" — what the user will see and feel: a shift in the order of work, capabilities gone and appeared. "Risks" — one line per risk: the measure, what it consists of, whether it is reversible; the rollback is part of the risk. The user part carries only what changes for the user and the risks they bear. The executor's part names the checks and their price; the agent owns that plan, and a check whose cost changes what the user waits for or the risk they are deciding is named in "Risks". Short and to the point: technical implementation, retelling of decisions and credit-spend estimates do not go here. The user does not open the spec — the essence itself goes into the chat, and approval follows it; in the file these sections are kept for completeness.
+The user part is the only one that goes into the chat. "What changes" — what the user will see and feel: a shift in the order of work, capabilities gone and appeared. "Risks" — one line per risk: the measure, what it consists of, whether it is reversible; the rollback is part of the risk. Short and to the point: technical implementation, retelling of decisions and credit-spend estimates do not go here. The user does not open the spec — the essence itself goes into the chat, and approval follows it; in the file these sections are kept for completeness.
 
 ```markdown
 # SPEC — <task name>
@@ -76,11 +76,8 @@ The rest is the contract of the executor, read in full:
 ## Solution
 ## Steps
 ## Acceptance criteria
-## Verification
 ## Out of scope
 ```
-
-`Verification` names the minimal checks by risk and their price; a list of test cases is not a contract.
 
 **Completeness checklist** — collect as much as possible, including what the user has not thought about; what is unknown goes to the questions: scenarios and the user; edges and failures (empty/many, no rights, an integration down, a repeated request); data and constraints; live steps (what goes into the live environment and who performs it); consequences and risks; acceptance criteria — verifiable; what is out of scope.
 
@@ -114,11 +111,11 @@ Secrets live only in `.env`: a file outside git, values never appear in chats, l
 
 ## Texts
 
-The documents of the project are read by an agent: a cold session must enter the work quickly and not be mistaken. The user reads the conversation; of the documents, the README is the user's door where the project has one, and the picture is the agent's door. The README says what the product is, how it is installed, updated and removed, and what limits it; a technical contract is not its subject.
+The documents of the project are read by an agent: a cold session must enter the work quickly and not be mistaken. The user reads the conversation; of the documents, the picture is the agent's door.
 
 - **One language per project.** Neighbouring documents set it; a new document is written in the same one. The snapshot of the kit is a document of the kit: its language does not set the project's.
 - **The text is impersonal.** "I", "we", "you" do not appear: the text speaks of its subject. "We decided" ages together with its authors; "it is decided" does not.
-- **One subject, one place; one fact, one owner.** A fact has one owner and one home: an area's contract in its package README or the code header beside it, a cross-area invariant or boundary in the picture, a work rule in the law, the user's instructions in the README. A second text repeats the conclusion only where its reader cannot reach the owner — the installed tree, the user's door — and never the reasoning.
+- **One subject, one place; one fact, one owner.** A fact has one owner and one home: an area's contract in its own area, a cross-area invariant or boundary in the picture, a work rule in the law. A second text repeats the conclusion only where its reader cannot reach the owner, and never the reasoning.
 - **One judgement has one owner.** Where a judgement must be made the same way twice — how a text reads, how a number is taken, what a term means — one document owns it and the neighbours point at it or repeat its conclusion, never its reasoning. The owner is named where the judgement is made.
 - **Nothing that ages is kept.** What ages cannot be kept true, and a kept thing that is not true is worse than its absence: a log, an archive, a chronicle, a report, a copy of a number or of a state, a trace of history — "it used to be so", a commented-out block, "temporarily". History is git, and git is enough: what is done stays there, and the diff carries it. A document that calls itself a historical record or an archive — or is kept only "for the reasons behind surviving pieces" — is deleted: the reasons that still bind move into the picture or the code, and the rest is git. A ruling is written as the rule; its date, author, sitting and commit are history and stay in git. A version appears only where a compatibility, migration or rollback contract names it. Work in flight is `tmp/`. A document lives only while something updates it, and one without an update loop is not started; the memory of the project is PROJECT.md, and contracts live in the code. The law and the document that serves it are edited in one commit.
 - **A break carries its own sentence about what its reader must do.** A change that moves a surface someone can see or configure — a name a command owes, a shape of a file someone edits, a step someone must now take — says in the same change what that person must do about it. A release repeats that sentence rather than inventing it, because what a diff shows is what left, never what the reader is left holding.
@@ -128,7 +125,7 @@ The documents of the project are read by an agent: a cold session must enter the
 - **A paragraph is one line.** A break inside a sentence hides the phrase from a search, and nothing reads it otherwise; where such breaks already stand, they go as the document is touched.
 - **Documents are not started.** Everything else a session learns lives in `tmp/` and is dissolved there, and what survives is the conclusion — lifted into the picture or into the code, where the knowledge is fixed. A document says what it is, why it exists and why it stays; one that cannot answer this is worth neither its place nor the reading. A document the user asks for is an exception and is named as the user's request.
 - **No references.** A document speaks of its subject, not of where a foreign thing lies: a reader is not sent elsewhere to understand what stands here. A place of the work's own may be named — the work's own place is knowledge a reader may be given, and a map of the owners of the work's facts is such a place — but no reader is required to walk to it. A reference is not a document's style; what lies where is said in the report.
-- **A delivered document stands alone.** A document shipped inside the installed product names no repository-only document, command or path, and its links resolve inside the delivered tree; what its reader needs, it says itself. The repository's picture and the user's README are not its doors.
+- **A delivered document stands alone.** A document shipped inside the installed product names no repository-only document, command or path, and its links resolve inside the delivered tree; what its reader needs, it says itself.
 - **A document names its owner when the work that made it closes** — the name stands in the document or beside it; an ownerless document is handed on.
 
 ## What is not done
@@ -141,4 +138,4 @@ The documents of the project are read by an agent: a cold session must enter the
 
 Kit: https://github.com/Vensus137/Coreness-Kit.
 
-Version: 2.4 (2027-01-01)
+Version: 2.5 (2027-01-02)
